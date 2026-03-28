@@ -19,7 +19,6 @@
   }
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -27,12 +26,17 @@
     color: var(--cream);
     font-family: 'DM Sans', sans-serif;
     font-weight: 300;
-    cursor: none;
     overflow-x: hidden;
   }
 
-  /* Custom Cursor */
+  @media (pointer: fine) {
+    body { cursor: none; }
+    #cursor { display: block; }
+  }
+
+  /* ── CURSOR ── */
   #cursor {
+    display: none;
     position: fixed;
     width: 10px; height: 10px;
     background: var(--warm);
@@ -40,15 +44,12 @@
     pointer-events: none;
     z-index: 9999;
     transform: translate(-50%, -50%);
-    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
     mix-blend-mode: difference;
   }
-  #cursor.big {
-    width: 48px; height: 48px;
-    background: var(--cream);
-  }
+  #cursor.big { width: 48px; height: 48px; background: var(--cream); }
 
-  /* ─── NAV ─── */
+  /* ── NAV ── */
   nav {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -56,8 +57,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 2rem 3rem;
-    mix-blend-mode: difference;
+    padding: 1.5rem 3rem;
+    background: linear-gradient(to bottom, rgba(14,11,9,0.85), transparent);
   }
   .nav-logo {
     font-family: 'Bebas Neue', sans-serif;
@@ -65,115 +66,147 @@
     letter-spacing: 0.3em;
     color: var(--cream);
     text-decoration: none;
+    cursor: none;
   }
   .nav-links {
     display: flex;
+    align-items: center;
     gap: 2.5rem;
     list-style: none;
   }
   .nav-links a {
     color: var(--cream);
     text-decoration: none;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     opacity: 0.7;
     transition: opacity 0.3s;
+    cursor: none;
   }
   .nav-links a:hover { opacity: 1; }
-
-  /* ─── PAGES ─── */
-  .page {
-    display: none;
-    min-height: 100vh;
+  .nav-listen {
+    background: var(--warm) !important;
+    color: var(--ink) !important;
+    opacity: 1 !important;
+    padding: 0.5rem 1.2rem;
+    font-weight: 500;
+    transition: background 0.3s !important;
   }
+  .nav-listen:hover { background: var(--blush) !important; }
+
+  /* Hamburger */
+  .nav-burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    padding: 4px;
+    z-index: 200;
+    cursor: pointer;
+  }
+  .nav-burger span {
+    display: block;
+    width: 24px; height: 1.5px;
+    background: var(--cream);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-burger.open span:nth-child(2) { opacity: 0; }
+  .nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* Mobile menu */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(14,11,9,0.97);
+    z-index: 150;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .mobile-menu a:hover { opacity: 1; color: var(--warm); }
+  .mobile-menu .mob-listen {
+    font-size: 1.2rem;
+    border: 1px solid var(--warm);
+    padding: 0.8rem 2.5rem;
+    color: var(--warm);
+    letter-spacing: 0.3em;
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; min-height: 100vh; }
   .page.active { display: block; }
 
-  /* ════════════════════════
-       PAGE 1 — HOME
-  ════════════════════════ */
+  /* ════════════ PAGE 1 — HOME ════════════ */
 
-  /* Hero */
   #hero {
     position: relative;
-    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
     display: flex;
     align-items: flex-end;
     overflow: hidden;
   }
-  .hero-img {
+  .hero-bg {
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(to bottom, rgba(14,11,9,0.1) 0%, rgba(14,11,9,0.55) 60%, rgba(14,11,9,0.98) 100%),
-      linear-gradient(135deg, #2a1a14 0%, #1a1010 40%, #0e0b09 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: linear-gradient(135deg, #2a1a14, #0e0b09);
   }
-  /* Placeholder portrait */
-  .hero-portrait {
-    width: 100%;
-    height: 100%;
+  .hero-img-wrap {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-img-wrap img {
+    width: 100%; height: 100%;
     object-fit: cover;
-    opacity: 0.75;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    object-position: center top;
+    opacity: 0.72;
+    display: block;
+  }
+  .hero-overlay {
     position: absolute;
     inset: 0;
-  }
-  .portrait-placeholder {
-    width: 420px;
-    height: 100%;
-    background: linear-gradient(170deg, #2d1a14 0%, #4a2820 30%, #1e1210 70%, #0e0b09 100%);
-    position: absolute;
-    left: 50%;
-    transform: translateX(-20%);
-    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .portrait-placeholder::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 30%, rgba(200,169,126,0.15) 0%, transparent 60%);
-  }
-  .portrait-placeholder svg {
-    opacity: 0.18;
-    width: 220px;
-    height: auto;
-    margin-top: 40px;
+    background: linear-gradient(to bottom, rgba(14,11,9,0.08) 0%, rgba(14,11,9,0.3) 40%, rgba(14,11,9,0.93) 80%, #0e0b09 100%);
   }
   .hero-grain {
     position: absolute;
     inset: 0;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
     pointer-events: none;
-    opacity: 0.6;
+    opacity: 0.5;
   }
-
   .hero-content {
     position: relative;
     z-index: 2;
-    padding: 0 3rem 5rem;
+    padding: 0 3rem 4.5rem;
     width: 100%;
   }
   .hero-pre {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 0.4em;
     text-transform: uppercase;
     color: var(--warm);
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
     opacity: 0;
     animation: fadeUp 1s 0.4s forwards;
   }
   .hero-name {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(6rem, 16vw, 14rem);
+    font-size: clamp(5rem, 15vw, 13rem);
     line-height: 0.88;
     letter-spacing: -0.01em;
     color: var(--cream);
@@ -183,24 +216,24 @@
   .hero-name em {
     font-style: italic;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 0.55em;
+    font-size: 0.52em;
     color: var(--warm);
     display: block;
     margin-left: 2px;
     letter-spacing: 0.05em;
   }
   .hero-tagline {
-    margin-top: 2rem;
+    margin-top: 1.5rem;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 1.4rem;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
     color: var(--blush);
     opacity: 0;
     animation: fadeUp 1s 0.9s forwards;
     max-width: 360px;
   }
   .hero-scroll {
-    margin-top: 2.5rem;
+    margin-top: 2rem;
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -208,14 +241,13 @@
     animation: fadeUp 1s 1.2s forwards;
   }
   .hero-scroll span {
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     letter-spacing: 0.3em;
     text-transform: uppercase;
     color: var(--mist);
   }
   .scroll-line {
-    width: 48px;
-    height: 1px;
+    width: 48px; height: 1px;
     background: var(--warm);
     position: relative;
     overflow: hidden;
@@ -229,9 +261,9 @@
     animation: shimmer 2s 1.5s infinite;
   }
 
-  /* Featured Track */
+  /* Featured */
   #featured {
-    padding: 6rem 3rem;
+    padding: 5rem 3rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4rem;
@@ -239,38 +271,36 @@
     border-top: 1px solid rgba(200,169,126,0.1);
   }
   .featured-label {
-    font-size: 0.65rem;
+    font-size: 0.63rem;
     letter-spacing: 0.4em;
     text-transform: uppercase;
     color: var(--warm);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
   }
   .featured-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 3.5rem;
+    font-size: clamp(2rem, 4vw, 3.5rem);
     font-weight: 300;
     line-height: 1.1;
     margin-bottom: 1rem;
   }
-  .featured-title em {
-    font-style: italic;
-    color: var(--warm);
-  }
+  .featured-title em { font-style: italic; color: var(--warm); }
   .featured-desc {
     color: var(--mist);
-    font-size: 0.95rem;
-    line-height: 1.8;
+    font-size: 0.92rem;
+    line-height: 1.85;
     max-width: 380px;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2.25rem;
   }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .btn-primary {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
     background: var(--warm);
     color: var(--ink);
-    padding: 0.9rem 2rem;
-    font-size: 0.7rem;
+    padding: 0.85rem 1.75rem;
+    font-size: 0.68rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     font-family: 'DM Sans', sans-serif;
@@ -278,78 +308,72 @@
     cursor: none;
     border: none;
     text-decoration: none;
-    transition: background 0.3s, gap 0.3s;
+    transition: background 0.3s;
+    white-space: nowrap;
   }
-  .btn-primary:hover { background: var(--blush); gap: 1.25rem; }
+  .btn-primary:hover { background: var(--blush); }
   .btn-outline {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
     background: transparent;
     color: var(--cream);
-    padding: 0.9rem 2rem;
-    font-size: 0.7rem;
+    padding: 0.85rem 1.75rem;
+    font-size: 0.68rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     font-family: 'DM Sans', sans-serif;
     font-weight: 500;
     cursor: none;
-    border: 1px solid rgba(200,169,126,0.4);
+    border: 1px solid rgba(200,169,126,0.35);
     text-decoration: none;
-    transition: border-color 0.3s, gap 0.3s;
-    margin-left: 1rem;
+    transition: border-color 0.3s;
+    white-space: nowrap;
   }
-  .btn-outline:hover { border-color: var(--warm); gap: 1.25rem; }
+  .btn-outline:hover { border-color: var(--warm); }
 
-  .album-art-placeholder {
+  .album-art-wrap {
     aspect-ratio: 1;
-    background: linear-gradient(135deg, #2a1a14 0%, #3d2318 50%, #1e1210 100%);
     position: relative;
     overflow: hidden;
+    background: linear-gradient(135deg, #2a1a14, #1e1210);
+  }
+  .album-art-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .album-art-wrap.placeholder {
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-  .album-art-placeholder::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 30% 40%, rgba(200,169,126,0.2) 0%, transparent 60%);
-  }
-  .album-art-placeholder::after {
-    content: 'ALBUM ART';
     font-size: 0.6rem;
     letter-spacing: 0.4em;
-    color: rgba(200,169,126,0.3);
-    font-family: 'DM Sans', sans-serif;
+    color: rgba(200,169,126,0.25);
+    text-transform: uppercase;
   }
-  .album-art-placeholder .vinyl {
+  .vinyl {
     position: absolute;
-    right: -60px;
-    bottom: -60px;
-    width: 240px;
-    height: 240px;
+    right: -60px; bottom: -60px;
+    width: 220px; height: 220px;
     border-radius: 50%;
     border: 1px solid rgba(200,169,126,0.1);
     animation: spin 20s linear infinite;
+    pointer-events: none;
   }
-  .album-art-placeholder .vinyl::before {
+  .vinyl::before {
     content: '';
     position: absolute;
     inset: 20px;
     border-radius: 50%;
     border: 1px solid rgba(200,169,126,0.07);
   }
-  .album-art-placeholder .vinyl::after {
+  .vinyl::after {
     content: '';
     position: absolute;
     inset: 60px;
     border-radius: 50%;
-    background: rgba(200,169,126,0.05);
     border: 1px solid rgba(200,169,126,0.07);
+    background: rgba(200,169,126,0.03);
   }
 
-  /* Recent music strip */
+  /* Latest tracks */
   #latest {
     padding: 4rem 3rem;
     border-top: 1px solid rgba(200,169,126,0.1);
@@ -358,16 +382,18 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    margin-bottom: 3rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
   }
   .section-title {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 3.5rem;
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
     letter-spacing: 0.05em;
     line-height: 1;
   }
   .section-link {
-    font-size: 0.65rem;
+    font-size: 0.63rem;
     letter-spacing: 0.3em;
     text-transform: uppercase;
     color: var(--warm);
@@ -376,38 +402,29 @@
     padding-bottom: 2px;
     transition: border-color 0.3s;
     cursor: none;
+    white-space: nowrap;
   }
   .section-link:hover { border-color: var(--warm); }
 
   .tracks-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
-  .track-card {
-    position: relative;
-    cursor: none;
-    group: true;
-  }
+  .track-card { cursor: none; }
   .track-thumb {
     aspect-ratio: 1;
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
     position: relative;
     overflow: hidden;
   }
-  .track-thumb-inner {
-    width: 100%;
-    height: 100%;
+  .track-thumb img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
     transition: transform 0.5s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.55rem;
-    letter-spacing: 0.3em;
-    color: rgba(200,169,126,0.3);
-    text-transform: uppercase;
   }
-  .track-card:hover .track-thumb-inner { transform: scale(1.04); }
+  .track-card:hover .track-thumb img { transform: scale(1.06); }
   .track-thumb::after {
     content: '▶';
     position: absolute;
@@ -415,87 +432,71 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     color: var(--cream);
     opacity: 0;
     transition: opacity 0.3s;
-    background: rgba(14,11,9,0.4);
+    background: rgba(14,11,9,0.45);
+    pointer-events: none;
   }
-  .track-card:hover .track-thumb::after {
-    content: '▶';
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 1;
-  }
-  .track-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem;
-    margin-bottom: 0.25rem;
-  }
-  .track-meta {
-    font-size: 0.7rem;
-    color: var(--mist);
-    letter-spacing: 0.05em;
-  }
-
-  /* bg colors for track thumbs */
+  .track-card:hover .track-thumb::after { opacity: 1; }
   .t1 { background: linear-gradient(135deg, #3d1f1a, #1e0f0d); }
   .t2 { background: linear-gradient(135deg, #1a2a2d, #0d1618); }
   .t3 { background: linear-gradient(135deg, #2a1a2d, #130d16); }
   .t4 { background: linear-gradient(135deg, #2d2318, #16110c); }
+  .track-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+  }
+  .track-meta { font-size: 0.68rem; color: var(--mist); letter-spacing: 0.05em; }
 
-  /* Tour strip */
+  /* Tour */
   #tour-strip {
     padding: 4rem 3rem;
     border-top: 1px solid rgba(200,169,126,0.1);
-    background: linear-gradient(180deg, transparent, rgba(107,31,42,0.08));
+    background: linear-gradient(180deg, transparent, rgba(107,31,42,0.07));
   }
   .tour-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.5rem 0;
+    padding: 1.25rem 0;
     border-bottom: 1px solid rgba(200,169,126,0.08);
-    transition: background 0.3s;
+    transition: background 0.25s, padding 0.25s, margin 0.25s;
+    gap: 1rem;
   }
-  .tour-row:hover { background: rgba(200,169,126,0.04); margin: 0 -1rem; padding: 1.5rem 1rem; }
+  .tour-row:hover { background: rgba(200,169,126,0.04); margin: 0 -1rem; padding: 1.25rem 1rem; }
   .tour-date {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     color: var(--warm);
-    min-width: 120px;
-    letter-spacing: 0.05em;
+    min-width: 100px;
+    flex-shrink: 0;
   }
   .tour-city {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     flex: 1;
-    padding: 0 2rem;
   }
-  .tour-venue {
-    font-size: 0.8rem;
-    color: var(--mist);
-    flex: 1;
-    text-align: center;
-  }
+  .tour-venue { font-size: 0.78rem; color: var(--mist); flex: 1; text-align: center; }
   .tour-status {
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--warm);
     border: 1px solid rgba(200,169,126,0.3);
-    padding: 0.4rem 1rem;
-    min-width: 100px;
+    padding: 0.35rem 0.9rem;
+    min-width: 90px;
     text-align: center;
+    flex-shrink: 0;
   }
   .tour-status.sold { color: var(--mist); border-color: rgba(154,136,120,0.2); }
 
-  /* ════════════════════════
-       PAGE 2 — STORY / MUSIC
-  ════════════════════════ */
+  /* ════════════ PAGE 2 — STORY ════════════ */
+
   #about-section {
-    padding: 8rem 3rem 6rem;
+    padding: 8rem 3rem 5rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 5rem;
@@ -509,174 +510,163 @@
   .about-img-main {
     width: 75%;
     height: 580px;
-    background: linear-gradient(160deg, #2d1a14 0%, #4a2820 40%, #1e1210 100%);
     position: absolute;
     top: 0; left: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(200,169,126,0.2);
-    font-size: 0.6rem;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
     overflow: hidden;
+    background: linear-gradient(160deg, #2d1a14, #1e1210);
   }
-  .about-img-main::before {
-    content: '';
+  .about-img-main img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .photo-label {
     position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 40% 30%, rgba(200,169,126,0.12) 0%, transparent 65%);
-  }
-  .about-img-main svg {
-    opacity: 0.12;
-    width: 160px;
+    bottom: 1.25rem; left: 1.25rem;
+    font-size: 0.48rem;
+    letter-spacing: 0.35em;
+    color: rgba(200,169,126,0.45);
+    text-transform: uppercase;
   }
   .about-img-accent {
     width: 55%;
     height: 300px;
-    background: linear-gradient(140deg, #6b1f2a 0%, #3d1018 100%);
     position: absolute;
     bottom: 0; right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(200,169,126,0.25);
-    font-size: 0.55rem;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
+    overflow: hidden;
+    background: linear-gradient(140deg, #6b1f2a, #3d1018);
     z-index: 1;
   }
-  .about-img-accent::after {
-    content: 'IMAGE PLACEHOLDER';
-    position: absolute;
+  .about-img-accent img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
   }
   .about-quote-float {
     position: absolute;
     bottom: 280px;
     right: -20px;
     background: var(--wine);
-    padding: 1.5rem;
-    width: 220px;
+    padding: 1.4rem;
+    width: 210px;
     z-index: 2;
   }
   .about-quote-float p {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     line-height: 1.5;
     color: var(--blush);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.7rem;
   }
   .about-quote-float span {
-    font-size: 0.6rem;
+    font-size: 0.58rem;
     letter-spacing: 0.25em;
     color: var(--warm);
     text-transform: uppercase;
   }
 
   .about-text { padding-top: 3rem; }
-  .about-text .featured-label { margin-bottom: 2rem; }
   .about-heading {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 3rem;
+    font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 300;
     line-height: 1.15;
     margin-bottom: 2rem;
   }
-  .about-heading em {
-    font-style: italic;
-    color: var(--warm);
-  }
-  .about-body {
-    color: var(--mist);
-    line-height: 1.9;
-    font-size: 0.95rem;
-    margin-bottom: 1.5rem;
-  }
+  .about-heading em { font-style: italic; color: var(--warm); }
+  .about-body { color: var(--mist); line-height: 1.9; font-size: 0.92rem; margin-bottom: 1.5rem; }
   .about-body + .about-body { border-top: 1px solid rgba(200,169,126,0.08); padding-top: 1.5rem; }
   .about-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin: 3rem 0;
+    gap: 1rem;
+    margin: 2.5rem 0;
     border-top: 1px solid rgba(200,169,126,0.1);
     padding-top: 2rem;
   }
   .stat-num {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.8rem;
+    font-size: 2.6rem;
     color: var(--warm);
     display: block;
     letter-spacing: 0.05em;
   }
-  .stat-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    color: var(--mist);
-    text-transform: uppercase;
-  }
+  .stat-label { font-size: 0.62rem; letter-spacing: 0.18em; color: var(--mist); text-transform: uppercase; line-height: 1.4; }
 
   /* Discography */
   #discography {
-    padding: 6rem 3rem;
+    padding: 5rem 3rem;
     border-top: 1px solid rgba(200,169,126,0.1);
   }
   .disco-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
-    margin-top: 3rem;
+    margin-top: 2.5rem;
   }
-  .disco-item {
-    cursor: none;
-  }
+  .disco-item { cursor: none; }
   .disco-cover {
     aspect-ratio: 1;
-    margin-bottom: 1.25rem;
-    position: relative;
+    margin-bottom: 1.1rem;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 0.55rem;
     letter-spacing: 0.3em;
-    color: rgba(200,169,126,0.25);
+    color: rgba(200,169,126,0.2);
     text-transform: uppercase;
-    transition: transform 0.4s ease;
+    position: relative;
   }
-  .disco-item:hover .disco-cover { transform: translateY(-6px); }
+  .disco-cover img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .disco-item:hover .disco-cover img { transform: scale(1.05) translateY(-4px); }
   .d1 { background: linear-gradient(145deg, #4a2820, #1e0f0d); }
   .d2 { background: linear-gradient(145deg, #2a1a2d, #0d0810); }
   .d3 { background: linear-gradient(145deg, #1a2830, #0a1218); }
-  .disco-year {
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    color: var(--warm);
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-  .disco-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.6rem;
-    font-weight: 300;
-    margin-bottom: 0.4rem;
-  }
-  .disco-type {
-    font-size: 0.7rem;
-    color: var(--mist);
-    letter-spacing: 0.1em;
-  }
+  .disco-year { font-size: 0.62rem; letter-spacing: 0.3em; color: var(--warm); text-transform: uppercase; margin-bottom: 0.4rem; }
+  .disco-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; margin-bottom: 0.35rem; }
+  .disco-type { font-size: 0.68rem; color: var(--mist); letter-spacing: 0.1em; }
 
-  /* ════════════════════════
-       PAGE 3 — CONNECT
-  ════════════════════════ */
+  /* Press */
+  #press {
+    padding: 5rem 3rem;
+    border-top: 1px solid rgba(200,169,126,0.1);
+    background: rgba(107,31,42,0.05);
+  }
+  .press-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .press-card { border: 1px solid rgba(200,169,126,0.1); padding: 1.75rem; }
+  .press-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--blush);
+    margin-bottom: 1.25rem;
+  }
+  .press-source { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--warm); }
+
+  /* ════════════ PAGE 3 — CONNECT ════════════ */
+
   #connect-hero {
     min-height: 55vh;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 10rem 3rem 5rem;
+    padding: 10rem 2rem 4rem;
     position: relative;
     overflow: hidden;
   }
@@ -687,30 +677,21 @@
     border: 1px solid rgba(200,169,126,0.06);
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
+    pointer-events: none;
   }
-  .connect-bg-circle:nth-child(2) {
-    width: 400px; height: 400px;
-    border-color: rgba(200,169,126,0.09);
-  }
-  .connect-bg-circle:nth-child(3) {
-    width: 200px; height: 200px;
-    border-color: rgba(200,169,126,0.13);
-  }
+  .connect-bg-circle:nth-child(2) { width: 400px; height: 400px; border-color: rgba(200,169,126,0.09); }
+  .connect-bg-circle:nth-child(3) { width: 200px; height: 200px; border-color: rgba(200,169,126,0.13); }
   .connect-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(3rem, 8vw, 6rem);
+    font-size: clamp(2.8rem, 8vw, 6rem);
     font-weight: 300;
     line-height: 1.1;
     position: relative;
     z-index: 1;
   }
-  .connect-title em {
-    font-style: italic;
-    color: var(--warm);
-    display: block;
-  }
+  .connect-title em { font-style: italic; color: var(--warm); display: block; }
   .connect-sub {
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
     color: var(--mist);
     font-size: 1rem;
     font-family: 'Cormorant Garamond', serif;
@@ -720,22 +701,21 @@
   }
 
   #mailing {
-    padding: 4rem 3rem 6rem;
-    max-width: 600px;
+    padding: 3rem 2rem 5rem;
+    max-width: 560px;
     margin: 0 auto;
     text-align: center;
   }
   .form-label {
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     letter-spacing: 0.3em;
     text-transform: uppercase;
     color: var(--warm);
     display: block;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
   }
   .email-row {
     display: flex;
-    gap: 0;
     border-bottom: 1px solid rgba(200,169,126,0.3);
     margin-bottom: 1rem;
   }
@@ -746,32 +726,31 @@
     outline: none;
     color: var(--cream);
     font-family: 'DM Sans', sans-serif;
-    font-size: 1rem;
-    padding: 1rem 0;
+    font-size: 0.95rem;
+    padding: 0.9rem 0;
     font-weight: 300;
+    min-width: 0;
   }
   .email-row input::placeholder { color: var(--mist); }
   .email-row button {
     background: transparent;
     border: none;
     color: var(--warm);
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     letter-spacing: 0.25em;
     text-transform: uppercase;
-    cursor: none;
-    padding: 0 0 0 1.5rem;
+    cursor: pointer;
+    padding: 0 0 0 1.2rem;
     transition: color 0.3s;
     font-family: 'DM Sans', sans-serif;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   .email-row button:hover { color: var(--cream); }
-  .form-note {
-    font-size: 0.7rem;
-    color: var(--mist);
-    line-height: 1.7;
-  }
+  .form-note { font-size: 0.7rem; color: var(--mist); line-height: 1.75; }
 
   #socials-section {
-    padding: 4rem 3rem 6rem;
+    padding: 3.5rem 2rem 5rem;
     border-top: 1px solid rgba(200,169,126,0.1);
     text-align: center;
   }
@@ -779,91 +758,64 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 2.5rem;
+    gap: 0.75rem;
+    margin-top: 2rem;
   }
   .social-pill {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.55rem;
     border: 1px solid rgba(200,169,126,0.2);
-    padding: 0.75rem 1.5rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--cream);
     text-decoration: none;
     cursor: none;
     transition: border-color 0.3s, background 0.3s;
   }
-  .social-pill:hover {
-    border-color: var(--warm);
-    background: rgba(200,169,126,0.05);
-  }
-  .social-pill .dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--warm);
-  }
+  .social-pill:hover { border-color: var(--warm); background: rgba(200,169,126,0.05); }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--warm); flex-shrink: 0; }
 
-  /* Press / quotes */
-  #press {
-    padding: 5rem 3rem;
+  .contact-grid {
+    padding: 3.5rem 3rem;
     border-top: 1px solid rgba(200,169,126,0.1);
-    background: rgba(107,31,42,0.06);
-  }
-  .press-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin-top: 3rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 900px;
+    margin: 0 auto;
   }
-  .press-card {
-    border: 1px solid rgba(200,169,126,0.1);
-    padding: 2rem;
-  }
-  .press-quote {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 1.1rem;
-    line-height: 1.65;
-    color: var(--blush);
-    margin-bottom: 1.5rem;
-  }
-  .press-source {
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
+  .contact-email {
     color: var(--warm);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(200,169,126,0.3);
+    cursor: none;
+    transition: color 0.3s;
+    display: inline-block;
+    margin-top: 0.75rem;
   }
+  .contact-email:hover { color: var(--blush); }
 
-  /* ─── FOOTER ─── */
+  /* ── FOOTER ── */
   footer {
-    padding: 2.5rem 3rem;
+    padding: 2.25rem 3rem;
     border-top: 1px solid rgba(200,169,126,0.08);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
   }
-  .footer-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.4rem;
-    letter-spacing: 0.3em;
-    color: rgba(200,169,126,0.4);
-  }
-  .footer-copy {
-    font-size: 0.65rem;
-    color: var(--mist);
-    letter-spacing: 0.1em;
-  }
-  .footer-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.3em; color: rgba(200,169,126,0.4); }
+  .footer-copy { font-size: 0.63rem; color: var(--mist); letter-spacing: 0.08em; }
+  .footer-links { display: flex; gap: 1.75rem; list-style: none; flex-wrap: wrap; }
   .footer-links a {
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
     color: var(--mist);
     text-decoration: none;
     text-transform: uppercase;
@@ -872,170 +824,215 @@
   }
   .footer-links a:hover { color: var(--warm); }
 
-  /* ─── ANIMATIONS ─── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes shimmer {
-    0% { left: -100%; }
-    100% { left: 200%; }
-  }
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
-  .reveal-delay-4 { transition-delay: 0.4s; }
-
-  /* Player bar */
+  /* ── PLAYER BAR ── */
   #player-bar {
     position: fixed;
     bottom: 0; left: 0; right: 0;
-    background: rgba(14,11,9,0.95);
-    backdrop-filter: blur(12px);
+    background: rgba(14,11,9,0.96);
+    backdrop-filter: blur(16px);
     border-top: 1px solid rgba(200,169,126,0.1);
-    padding: 0.9rem 3rem;
+    padding: 0.85rem 2rem;
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.5rem;
     z-index: 50;
     transform: translateY(100%);
     transition: transform 0.5s ease;
   }
   #player-bar.visible { transform: translateY(0); }
   .player-thumb {
-    width: 40px; height: 40px;
-    background: linear-gradient(135deg, #3d1f1a, #1e0f0d);
+    width: 38px; height: 38px;
     flex-shrink: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #3d1f1a, #1e0f0d);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.45rem;
-    letter-spacing: 0.2em;
+    font-size: 0.4rem;
     color: rgba(200,169,126,0.3);
+    letter-spacing: 0.15em;
     text-transform: uppercase;
   }
-  .player-info { flex: 1; }
+  .player-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .player-info { flex: 1; min-width: 0; }
   .player-song {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
+    font-size: 0.95rem;
     margin-bottom: 0.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .player-artist {
-    font-size: 0.65rem;
-    color: var(--mist);
-    letter-spacing: 0.15em;
-  }
-  .player-controls {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-  }
+  .player-artist { font-size: 0.62rem; color: var(--mist); letter-spacing: 0.15em; }
+  .player-controls { display: flex; align-items: center; gap: 1.25rem; flex-shrink: 0; }
   .player-btn {
-    background: none;
-    border: none;
+    background: none; border: none;
     color: var(--mist);
-    cursor: none;
-    font-size: 1rem;
+    cursor: pointer;
+    font-size: 0.95rem;
     transition: color 0.2s;
-    padding: 0;
-    line-height: 1;
+    padding: 0; line-height: 1;
   }
   .player-btn.play-btn {
-    width: 36px; height: 36px;
+    width: 34px; height: 34px;
     border-radius: 50%;
     border: 1px solid rgba(200,169,126,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     color: var(--warm);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
   }
   .player-btn:hover { color: var(--warm); }
-  .player-progress {
-    flex: 2;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+  .player-progress { flex: 2; display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+  .progress-bar { flex: 1; height: 2px; background: rgba(200,169,126,0.15); cursor: pointer; position: relative; }
+  .progress-fill { height: 100%; background: var(--warm); width: 35%; transition: width 0.1s linear; }
+  .progress-time { font-size: 0.62rem; color: var(--mist); letter-spacing: 0.08em; flex-shrink: 0; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
-  .progress-bar {
-    flex: 1;
-    height: 2px;
-    background: rgba(200,169,126,0.15);
-    position: relative;
-    cursor: none;
+  @keyframes shimmer {
+    0%   { left: -100%; }
+    100% { left: 200%; }
   }
-  .progress-fill {
-    height: 100%;
-    background: var(--warm);
-    width: 35%;
-    transition: width 0.1s linear;
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
   }
-  .progress-time {
-    font-size: 0.65rem;
-    color: var(--mist);
-    letter-spacing: 0.1em;
-    min-width: 35px;
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ════════════ RESPONSIVE ════════════ */
+
+  @media (max-width: 900px) {
+    nav { padding: 1.25rem 2rem; }
+    #featured { gap: 2.5rem; padding: 4rem 2rem; }
+    #about-section { gap: 3rem; padding: 7rem 2rem 4rem; }
+    .about-img-stack { height: 560px; }
+    .disco-grid { grid-template-columns: repeat(2, 1fr); }
+    .press-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-quote-float { right: 0; width: 190px; }
+    .contact-grid { padding: 3rem 2rem; }
   }
 
-  /* MOBILE */
-  @media (max-width: 768px) {
-    nav { padding: 1.5rem; }
+  @media (max-width: 640px) {
+    /* Nav */
+    nav { padding: 1.1rem 1.5rem; }
     .nav-links { display: none; }
-    #featured, #about-section { grid-template-columns: 1fr; gap: 2.5rem; }
-    .tracks-grid { grid-template-columns: repeat(2, 1fr); }
-    .disco-grid { grid-template-columns: repeat(2, 1fr); }
-    .press-grid { grid-template-columns: 1fr; }
-    .about-img-stack { height: 400px; }
+    .nav-burger { display: flex; }
+
+    /* Hero */
+    .hero-content { padding: 0 1.5rem 3.5rem; }
     .hero-name { font-size: clamp(4rem, 18vw, 7rem); }
-    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
-    #player-bar { padding: 0.9rem 1.5rem; gap: 1rem; }
+
+    /* Featured */
+    #featured { grid-template-columns: 1fr; gap: 2rem; padding: 3.5rem 1.5rem; }
+    .album-art-wrap { max-width: 300px; }
+
+    /* Tracks */
+    #latest { padding: 3rem 1.5rem; }
+    .tracks-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .track-name { font-size: 0.9rem; }
+
+    /* Tour */
+    #tour-strip { padding: 3rem 1.5rem; }
+    .tour-venue { display: none; }
+    .tour-date { min-width: 80px; font-size: 1.1rem; }
+    .tour-city { font-size: 1.2rem; padding: 0 0.75rem; }
+    .tour-status { min-width: 70px; font-size: 0.58rem; padding: 0.3rem 0.6rem; }
+
+    /* Story */
+    #about-section {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 6rem 1.5rem 3rem;
+      min-height: auto;
+    }
+    .about-img-stack {
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .about-img-main { position: static; width: 100%; height: 300px; }
+    .about-img-accent { position: static; width: 65%; height: 190px; align-self: flex-end; }
+    .about-quote-float { position: static; width: 100%; margin-top: 0.5rem; right: auto; bottom: auto; }
+    .about-text { padding-top: 0; }
+    .about-heading { font-size: 1.9rem; }
+    .stat-num { font-size: 2rem; }
+
+    /* Disco */
+    #discography { padding: 3rem 1.5rem; }
+    .disco-grid { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+    .disco-title { font-size: 1.15rem; }
+
+    /* Press */
+    #press { padding: 3rem 1.5rem; }
+    .press-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+    /* Connect */
+    #connect-hero { padding: 7rem 1.5rem 3rem; }
+    #mailing { padding: 2.5rem 1.5rem 4rem; }
+    #socials-section { padding: 3rem 1.5rem 4rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 1.5rem; }
+
+    /* Footer */
+    footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; gap: 1rem; }
+
+    /* Player */
+    #player-bar { padding: 0.75rem 1.25rem; gap: 0.9rem; }
     .player-progress { display: none; }
-    #connect-hero { padding: 8rem 1.5rem 3rem; }
-    #mailing, #socials-section, #press, #featured, #latest, #tour-strip, #discography { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+
+  @media (max-width: 380px) {
+    .tracks-grid { grid-template-columns: 1fr; }
+    .disco-grid { grid-template-columns: 1fr; }
+    .about-stats { gap: 0.5rem; }
+    .stat-num { font-size: 1.7rem; }
+    .stat-label { font-size: 0.52rem; }
   }
 </style>
 </head>
 <body>
 
-<!-- Custom cursor -->
 <div id="cursor"></div>
 
-<!-- Navigation -->
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#" onclick="showPage('home'); closeMobileMenu(); return false;">Home</a>
+  <a href="#" onclick="showPage('story'); closeMobileMenu(); return false;">Story</a>
+  <a href="#" onclick="showPage('connect'); closeMobileMenu(); return false;">Connect</a>
+  <a href="#" class="mob-listen" onclick="showPlayer(); closeMobileMenu(); return false;">▶ Listen</a>
+</div>
+
 <nav>
-  <a href="#" class="nav-logo" onclick="showPage('home')">ARDAH</a>
+  <a href="#" class="nav-logo" onclick="showPage('home'); return false;">ARDAH</a>
   <ul class="nav-links">
-    <li><a href="#" onclick="showPage('home')">Home</a></li>
-    <li><a href="#" onclick="showPage('story')">Story</a></li>
-    <li><a href="#" onclick="showPage('connect')">Connect</a></li>
-    <li><a href="#" class="btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.65rem;" onclick="showPlayer()">▶ Listen</a></li>
+    <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+    <li><a href="#" onclick="showPage('story'); return false;">Story</a></li>
+    <li><a href="#" onclick="showPage('connect'); return false;">Connect</a></li>
+    <li><a href="#" class="nav-listen" onclick="showPlayer(); return false;">▶ Listen</a></li>
   </ul>
+  <button class="nav-burger" id="burger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
-<!-- ══════════════ PAGE 1: HOME ══════════════ -->
+<!-- ══════════ PAGE 1: HOME ══════════ -->
 <div id="page-home" class="page active">
 
-  <!-- Hero -->
   <section id="hero">
-    <div class="hero-img">
-      <div class="portrait-placeholder">
-        <!-- Silhouette SVG placeholder -->
-        <img src="images/img2.jpg" alt="Ardah" style="width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0.75;">
-      </div>
+    <div class="hero-bg"></div>
+    <div class="hero-img-wrap">
+      <img src="images/img2.jpg" alt="Ardah">
     </div>
+    <div class="hero-overlay"></div>
     <div class="hero-grain"></div>
     <div class="hero-content">
       <p class="hero-pre">Lagos · London · Everywhere</p>
@@ -1051,7 +1048,6 @@
     </div>
   </section>
 
-  <!-- Featured track -->
   <section id="featured">
     <div class="reveal">
       <p class="featured-label">Latest Single</p>
@@ -1060,64 +1056,62 @@
         and other<br>beautiful aches
       </h2>
       <p class="featured-desc">
-        A song written at 3am in Lagos, finished in a flat in Peckham. 
+        A song written at 3am in Lagos, finished in a flat in Peckham.
         About the ones who stay in your chest even after they leave.
       </p>
-      <a href="#" class="btn-primary" onclick="showPlayer(); return false;">▶ &nbsp;Play Now</a>
-      <a href="#" class="btn-outline" onclick="showPage('story'); return false;">Full Story</a>
+      <div class="btn-row">
+        <a href="#" class="btn-primary" onclick="showPlayer(); return false;">▶ &nbsp;Play Now</a>
+        <a href="#" class="btn-outline" onclick="showPage('story'); return false;">Full Story</a>
+      </div>
     </div>
-    <div class="album-art-placeholder reveal reveal-delay-2">
+    <div class="album-art-wrap placeholder reveal reveal-delay-2">
+      ALBUM ART
       <div class="vinyl"></div>
     </div>
   </section>
 
-  <!-- Latest tracks -->
   <section id="latest">
     <div class="section-header reveal">
       <h2 class="section-title">Recent</h2>
       <a href="#" class="section-link" onclick="showPage('story'); return false;">All music →</a>
     </div>
     <div class="tracks-grid">
-      <div class="track-card reveal reveal-delay-1">
+
+      <div class="track-card reveal reveal-delay-1" data-title="Slow Burn">
         <div class="track-thumb t1">
-         <div class="track-thumb" style="overflow:hidden;">
-    <img src="images/img2.jpg" alt="Something in the Water" style="width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 0.5s ease;display:block;">
-  </div>
+          <img src="images/img2.jpg" alt="Slow Burn">
         </div>
         <p class="track-name">Slow Burn</p>
         <p class="track-meta">2024 · 3:47</p>
       </div>
-      <div class="track-card reveal reveal-delay-2">
+
+      <div class="track-card reveal reveal-delay-2" data-title="Something in the Water">
         <div class="track-thumb t2">
-          <div class="track-thumb" style="overflow:hidden;">
-    <img src="images/img5.jpg" alt="Something in the Water" style="width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 0.5s ease;display:block;">
-  </div>
+          <img src="images/img5.jpg" alt="Something in the Water">
         </div>
         <p class="track-name">Something in the Water</p>
         <p class="track-meta">2024 · 4:02</p>
       </div>
-      <div class="track-card reveal reveal-delay-3">
+
+      <div class="track-card reveal reveal-delay-3" data-title="Fever Dreams">
         <div class="track-thumb t3">
-         <div class="track-thumb" style="overflow:hidden;">
-    <img src="images/img3.jpg" alt="Something in the Water" style="width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 0.5s ease;display:block;">
-  </div>
+          <img src="images/img3.jpg" alt="Fever Dreams">
         </div>
         <p class="track-name">Fever Dreams</p>
         <p class="track-meta">2023 · 3:31</p>
       </div>
-      <div class="track-card reveal reveal-delay-4">
+
+      <div class="track-card reveal reveal-delay-4" data-title="After Hours">
         <div class="track-thumb t4">
-          <div class="track-thumb" style="overflow:hidden;">
-    <img src="images/img4.jpg" alt="Something in the Water" style="width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 0.5s ease;display:block;">
-  </div>
+          <img src="images/img4.jpg" alt="After Hours">
         </div>
         <p class="track-name">After Hours</p>
         <p class="track-meta">2023 · 4:19</p>
       </div>
+
     </div>
   </section>
 
-  <!-- Tour -->
   <section id="tour-strip">
     <div class="section-header reveal">
       <h2 class="section-title">On the Road</h2>
@@ -1127,7 +1121,7 @@
       <div class="tour-row">
         <span class="tour-date">AUG 14</span>
         <span class="tour-city">Lagos</span>
-        <span class="tour-venue">Eko Hotel & Suites</span>
+        <span class="tour-venue">Eko Hotel &amp; Suites</span>
         <span class="tour-status">Tickets</span>
       </div>
       <div class="tour-row">
@@ -1169,18 +1163,17 @@
   </footer>
 </div>
 
-<!-- ══════════════ PAGE 2: STORY / MUSIC ══════════════ -->
+<!-- ══════════ PAGE 2: STORY ══════════ -->
 <div id="page-story" class="page">
 
-  <!-- About -->
   <section id="about-section">
     <div class="about-img-stack reveal">
       <div class="about-img-main">
-        <img src="images/img2.jpg" alt="Ardah" style="width:100%;height:100%;object-fit:cover;object-position:center top;">
-        <span style="position: absolute; bottom: 1.5rem; left: 1.5rem; font-size: 0.5rem; letter-spacing: 0.35em; color: rgba(200,169,126,0.4); text-transform: uppercase;">Artist Photo</span>
+        <img src="images/img2.jpg" alt="Ardah">
+        <span class="photo-label">Artist Photo</span>
       </div>
       <div class="about-img-accent">
-        <img src="images/img4.jpg" alt="Ardah" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+        <img src="images/img4.jpg" alt="Ardah">
       </div>
       <div class="about-quote-float">
         <p>"I write songs for the version of you who hasn't healed yet."</p>
@@ -1193,17 +1186,17 @@
         Born from<br>two worlds,<br>singing for <em>one truth</em>
       </h2>
       <p class="about-body">
-        Ardah grew up between Lagos and London — between the red dust of Lekki 
-        and the grey skies of Peckham. She started singing in church at seven, 
-        writing her own lyrics by twelve, performing in underground R&B nights 
-        by seventeen. Both worlds live in her music: the warmth of home, 
+        Ardah grew up between Lagos and London — between the red dust of Lekki
+        and the grey skies of Peckham. She started singing in church at seven,
+        writing her own lyrics by twelve, performing in underground R&amp;B nights
+        by seventeen. Both worlds live in her music: the warmth of home,
         the searching of the diaspora.
       </p>
       <p class="about-body">
-        Her sound is late-night, intimate R&B with jazz undertones and Afrobeats 
-        rhythm in the bones of every track. She doesn't shout. She whispers things 
-        that make you stop and replay. Her debut EP <em>Softer Than Before</em> 
-        reached #2 on UK R&B charts and landed her features in Clash, Notion, 
+        Her sound is late-night, intimate R&amp;B with jazz undertones and Afrobeats
+        rhythm in the bones of every track. She doesn't shout. She whispers things
+        that make you stop and replay. Her debut EP <em>Softer Than Before</em>
+        reached #2 on UK R&amp;B charts and landed her features in Clash, Notion,
         and a BBC Introducing session that she still calls the best night of her life.
       </p>
       <div class="about-stats">
@@ -1224,7 +1217,6 @@
     </div>
   </section>
 
-  <!-- Discography -->
   <section id="discography">
     <div class="section-header reveal">
       <h2 class="section-title">Discography</h2>
@@ -1233,7 +1225,7 @@
       <div class="disco-item reveal reveal-delay-1">
         <div class="disco-cover d1">Cover Art</div>
         <p class="disco-year">2024</p>
-        <h3 class="disco-title">Slow Burn — Single</h3>
+        <h3 class="disco-title">Slow Burn</h3>
         <p class="disco-type">Single</p>
       </div>
       <div class="disco-item reveal reveal-delay-2">
@@ -1251,7 +1243,6 @@
     </div>
   </section>
 
-  <!-- Press quotes -->
   <section id="press">
     <div class="section-header reveal">
       <h2 class="section-title">What They Said</h2>
@@ -1262,7 +1253,7 @@
         <span class="press-source">Clash Magazine</span>
       </div>
       <div class="press-card reveal reveal-delay-2">
-        <p class="press-quote">"This is what R&B sounds like when it stops trying to impress you and starts trusting you."</p>
+        <p class="press-quote">"This is what R&amp;B sounds like when it stops trying to impress you and starts trusting you."</p>
         <span class="press-source">Notion</span>
       </div>
       <div class="press-card reveal reveal-delay-3">
@@ -1284,7 +1275,7 @@
   </footer>
 </div>
 
-<!-- ══════════════ PAGE 3: CONNECT ══════════════ -->
+<!-- ══════════ PAGE 3: CONNECT ══════════ -->
 <div id="page-connect" class="page">
 
   <section id="connect-hero">
@@ -1315,27 +1306,27 @@
   <section id="socials-section">
     <p class="featured-label">Find her everywhere</p>
     <div class="socials-grid">
-      <a href="#" class="social-pill"><span class="dot"></span> Spotify</a>
-      <a href="#" class="social-pill"><span class="dot"></span> Apple Music</a>
-      <a href="#" class="social-pill"><span class="dot"></span> Instagram</a>
-      <a href="#" class="social-pill"><span class="dot"></span> TikTok</a>
-      <a href="#" class="social-pill"><span class="dot"></span> YouTube</a>
-      <a href="#" class="social-pill"><span class="dot"></span> Tidal</a>
+      <a href="#" class="social-pill"><span class="dot"></span>Spotify</a>
+      <a href="#" class="social-pill"><span class="dot"></span>Apple Music</a>
+      <a href="#" class="social-pill"><span class="dot"></span>Instagram</a>
+      <a href="#" class="social-pill"><span class="dot"></span>TikTok</a>
+      <a href="#" class="social-pill"><span class="dot"></span>YouTube</a>
+      <a href="#" class="social-pill"><span class="dot"></span>Tidal</a>
     </div>
   </section>
 
-  <section style="padding: 4rem 3rem; border-top: 1px solid rgba(200,169,126,0.1); display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 960px; margin: 0 auto;">
+  <div class="contact-grid">
     <div class="reveal">
       <p class="featured-label">For Bookings</p>
-      <p class="about-body">For performance bookings, brand collaborations, and media enquiries:</p>
-      <a href="mailto:bookings@ardah.com" style="color: var(--warm); font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; text-decoration: none; border-bottom: 1px solid rgba(200,169,126,0.3); cursor: none;">bookings@ardah.com</a>
+      <p class="about-body">Performance bookings, brand collaborations, and media enquiries:</p>
+      <a href="mailto:bookings@ardah.com" class="contact-email">bookings@ardah.com</a>
     </div>
     <div class="reveal reveal-delay-2">
       <p class="featured-label">For Press</p>
       <p class="about-body">Press kit, hi-res images, and interview requests:</p>
-      <a href="mailto:press@ardah.com" style="color: var(--warm); font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; text-decoration: none; border-bottom: 1px solid rgba(200,169,126,0.3); cursor: none;">press@ardah.com</a>
+      <a href="mailto:press@ardah.com" class="contact-email">press@ardah.com</a>
     </div>
-  </section>
+  </div>
 
   <footer>
     <span class="footer-logo">ARDAH</span>
@@ -1350,9 +1341,9 @@
 
 <!-- Player bar -->
 <div id="player-bar">
-  <div class="player-thumb">Art</div>
+  <div class="player-thumb" id="player-thumb">Art</div>
   <div class="player-info">
-    <p class="player-song">Slow Burn</p>
+    <p class="player-song" id="player-song">Slow Burn</p>
     <p class="player-artist">ARDAH</p>
   </div>
   <div class="player-controls">
@@ -1361,7 +1352,7 @@
     <button class="player-btn">⏭</button>
   </div>
   <div class="player-progress">
-    <span class="progress-time">1:22</span>
+    <span class="progress-time" id="progress-current">0:00</span>
     <div class="progress-bar" onclick="seekTrack(event)">
       <div class="progress-fill" id="progress-fill"></div>
     </div>
@@ -1376,32 +1367,65 @@
     cursor.style.left = e.clientX + 'px';
     cursor.style.top = e.clientY + 'px';
   });
-  document.querySelectorAll('a, button, .track-card, .disco-item, .tour-row, .social-pill').forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
-  });
+  function addCursorHover(sel) {
+    document.querySelectorAll(sel).forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+    });
+  }
+  addCursorHover('a, button, .track-card, .disco-item, .tour-row, .social-pill');
+
+  // ── Mobile menu
+  function toggleMobileMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+    document.getElementById('burger').classList.toggle('open');
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('burger').classList.remove('open');
+  }
 
   // ── Page switching
   function showPage(id) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById('page-' + id).classList.add('active');
-    window.scrollTo(0, 0);
-    setTimeout(initReveal, 100);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setTimeout(initReveal, 80);
   }
 
   // ── Scroll reveal
   function initReveal() {
-    const els = document.querySelectorAll('.reveal');
-    const obs = new IntersectionObserver((entries) => {
+    const obs = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.12 });
-    els.forEach(el => obs.observe(el));
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => obs.observe(el));
   }
   initReveal();
 
+  // ── Track image map (update filenames to match yours)
+  const trackImages = {
+    'Slow Burn':              'images/img2.jpg',
+    'Something in the Water': 'images/img5.jpg',
+    'Fever Dreams':           'images/img3.jpg',
+    'After Hours':            'images/img4.jpg',
+  };
+
+  // ── Track card clicks
+  document.querySelectorAll('.track-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const title = card.dataset.title || 'Ardah';
+      document.getElementById('player-song').textContent = title;
+      const thumb = document.getElementById('player-thumb');
+      const src = trackImages[title];
+      thumb.innerHTML = src ? `<img src="${src}" alt="${title}">` : 'Art';
+      progress = 0;
+      showPlayer();
+    });
+  });
+
   // ── Player
   let playing = false;
-  let progress = 35;
+  let progress = 0;
   let playerInterval;
 
   function showPlayer() {
@@ -1419,17 +1443,26 @@
 
   function startProgress() {
     clearInterval(playerInterval);
+    const duration = 227; // 3:47 in seconds
     playerInterval = setInterval(() => {
-      progress = Math.min(progress + 0.05, 100);
+      progress = Math.min(progress + 0.04, 100);
       document.getElementById('progress-fill').style.width = progress + '%';
-      if (progress >= 100) { clearInterval(playerInterval); playing = false; document.getElementById('play-btn').textContent = '▶'; progress = 0; }
+      const secs = Math.round((progress / 100) * duration);
+      const m = Math.floor(secs / 60);
+      const s = String(secs % 60).padStart(2, '0');
+      document.getElementById('progress-current').textContent = `${m}:${s}`;
+      if (progress >= 100) {
+        clearInterval(playerInterval);
+        playing = false;
+        document.getElementById('play-btn').textContent = '▶';
+        progress = 0;
+      }
     }, 100);
   }
 
   function seekTrack(e) {
-    const bar = e.currentTarget;
-    const rect = bar.getBoundingClientRect();
-    progress = ((e.clientX - rect.left) / rect.width) * 100;
+    const rect = e.currentTarget.getBoundingClientRect();
+    progress = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
     document.getElementById('progress-fill').style.width = progress + '%';
   }
 
@@ -1438,7 +1471,8 @@
     const input = document.getElementById('email-input');
     const note = document.getElementById('form-note');
     if (!input.value || !input.value.includes('@')) {
-      input.style.borderColor = 'rgba(184,92,56,0.5)';
+      input.style.borderBottomColor = 'rgba(184,92,56,0.7)';
+      setTimeout(() => input.style.borderBottomColor = '', 1500);
       return;
     }
     note.textContent = "You're in. Thank you for getting close. Something beautiful is on its way.";
@@ -1446,16 +1480,6 @@
     input.value = '';
     document.querySelector('.email-row button').disabled = true;
   }
-
-  // ── Track card click
-  document.querySelectorAll('.track-card').forEach((card, i) => {
-    const titles = ['Slow Burn', 'Something in the Water', 'Fever Dreams', 'After Hours'];
-    card.addEventListener('click', () => {
-      document.querySelector('.player-song').textContent = titles[i] || 'Ardah';
-      progress = 0;
-      showPlayer();
-    });
-  });
 </script>
 </body>
 </html>
